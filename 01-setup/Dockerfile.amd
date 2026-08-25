@@ -1,0 +1,25 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 python3.12-venv python3.12-dev \
+    git curl build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+WORKDIR /workspace
+
+COPY pyproject.toml .
+RUN uv pip install --system --break-system-packages --no-cache \
+    torch torchvision torchaudio \
+    --index-url https://download.pytorch.org/whl/rocm6.1
+RUN uv pip install --system --break-system-packages --no-cache -e ".[dev]"
+
+VOLUME ["/workspace", "/models"]
+
+EXPOSE 8888
+CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]

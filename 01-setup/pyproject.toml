@@ -1,0 +1,22 @@
+[project]
+name = "ailearning"
+version = "0.1.0"
+description = "Ambiente de desenvolvimento para a serie AI Engineering from Scratch"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "jupyter>=1.0",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "torchaudio>=2.3",
+    "datasets>=2.19",
+    "anthropic>=0.39",
+    "openai>=1.50",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+    "pytest>=8.0",
+]
